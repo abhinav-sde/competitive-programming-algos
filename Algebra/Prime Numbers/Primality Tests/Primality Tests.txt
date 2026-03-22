@@ -1,0 +1,17 @@
+# Primality Tests
+
+Primality tests determine whether a given number $n$ is prime.
+
+## Trial Division
+Iterate from $2$ to $\sqrt{n}$. If any number divides $n$, it is composite.
+Time Complexity: $O(\sqrt{n})$
+
+## Fermat Primality Test
+Based on Fermat's Little Theorem: $a^{n-1} \equiv 1 \pmod n$ if $n$ is prime.
+We check this condition for several random bases $a$. If it fails, $n$ is composite. If it passes, $n$ is *probably* prime.
+Carmichael numbers are composites that pass this test for all bases coprime to $n$.
+
+## Miller-Rabin Primality Test
+A strong probabilistic test. It relies on the property that for a prime $n$, the only square roots of $1 \pmod n$ are $1$ and $-1$.
+By checking a deterministic set of bases (e.g., first 12 primes for 64-bit integers), we can make it deterministic and correct for all numbers up to $2^{64}$.
+Time Complexity: $O(k \log^3 n)$, where $k$ is the number of bases.

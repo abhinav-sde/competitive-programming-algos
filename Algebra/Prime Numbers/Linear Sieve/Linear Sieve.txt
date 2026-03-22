@@ -1,0 +1,18 @@
+# Linear Sieve
+
+The Linear Sieve allows finding all prime numbers up to $n$ in $O(n)$ time. It also allows computing multiplicative functions (like Euler's totient function, Möbius function, etc.) in linear time.
+
+## Algorithm
+The standard Sieve of Eratosthenes marks composite numbers multiple times (e.g., 12 is marked by 2 and 3). The Linear Sieve ensures that each composite number $x$ is marked exactly once, by its smallest prime factor $lp[x]$.
+
+We maintain:
+-   `lp[i]`: Smallest prime factor of `i`.
+-   `pr`: List of prime numbers found so far.
+
+For each number `i` from 2 to `n`:
+1.  If `lp[i] == 0`, then `i` is prime. We set `lp[i] = i` and add `i` to `pr`.
+2.  We iterate through primes `p` in `pr`. We set `lp[i * p] = p`.
+3.  We stop when `p > lp[i]` because if `p > lp[i]`, then `i * p` has a smaller prime factor `lp[i]`, so it will be handled later when we process `i' = i * p / lp[i]`.
+
+## Time Complexity
+$O(n)$

@@ -1,0 +1,17 @@
+# Euclidean Algorithm for GCD
+
+The Euclidean algorithm is an efficient method for computing the greatest common divisor (GCD) of two integers.
+
+## Algorithm
+The algorithm relies on the property: $\gcd(a, b) = \gcd(b, a \pmod b)$.
+We repeatedly apply this until the second number becomes 0. The non-zero number at that point is the GCD.
+
+## Geometric Interpretation
+If we have a rectangle of size $a \times b$, we can try to tile it with squares of size $b \times b$. We will be left with a rectangle of size $b \times (a \pmod b)$. We repeat the process with this smaller rectangle. The side length of the smallest square that tiles the entire original rectangle is the GCD.
+
+## Time Complexity (Lamé's Theorem)
+The algorithm is extremely efficient. Lamé's theorem states that the number of steps required to compute $\gcd(a, b)$ (where $a > b$) is at most 5 times the number of decimal digits of $b$.
+In the worst case (consecutive Fibonacci numbers), the complexity is $O(\log(\min(a, b)))$.
+
+## C++ Implementation Note
+Since C++17, `<numeric>` header provides `std::gcd(a, b)` and `std::lcm(a, b)`. It is recommended to use these built-in functions in competitive programming.

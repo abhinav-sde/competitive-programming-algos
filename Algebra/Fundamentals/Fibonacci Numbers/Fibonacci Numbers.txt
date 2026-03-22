@@ -1,0 +1,25 @@
+# Fibonacci Numbers
+
+The Fibonacci sequence is defined as follows:
+$F_0 = 0, F_1 = 1$
+$F_n = F_{n-1} + F_{n-2}$ for $n > 1$.
+
+## Properties
+-   **Cassini's Identity**: $F_{n-1}F_{n+1} - F_n^2 = (-1)^n$
+-   **Addition Rule**: $F_{m+n} = F_{m-1}F_n + F_m F_{n+1}$
+-   **GCD Identity**: $\gcd(F_m, F_n) = F_{\gcd(m, n)}$
+-   **Sum of first n terms**: $\sum_{i=0}^n F_i = F_{n+2} - 1$
+
+## Matrix Form
+$\begin{pmatrix} F_{n+1} & F_n \\ F_n & F_{n-1} \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}^n$
+This allows computing $F_n$ in $O(\log n)$ time using binary exponentiation.
+
+## Fast Doubling Method
+Using the addition rule with $m=n$ and $m=n+1$, we can derive:
+$F_{2n} = F_n (2F_{n+1} - F_n)$
+$F_{2n+1} = F_{n+1}^2 + F_n^2$
+This allows computing $F_n$ without full matrix multiplication, which is faster in practice (though still $O(\log n)$).
+
+## Binet's Formula
+$F_n = \frac{\phi^n - \psi^n}{\sqrt{5}}$, where $\phi = \frac{1+\sqrt{5}}{2}$ and $\psi = \frac{1-\sqrt{5}}{2}$.
+This gives an $O(1)$ approximation but requires high-precision floating-point arithmetic for large $n$.

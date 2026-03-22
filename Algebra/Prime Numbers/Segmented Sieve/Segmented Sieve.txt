@@ -1,0 +1,15 @@
+# Segmented Sieve
+
+The Segmented Sieve is an optimization of the Sieve of Eratosthenes that reduces memory consumption. It allows finding primes in a range $[L, R]$ where $R$ can be large (up to $10^{12}$), provided that $R - L + 1$ is small enough to fit in memory (e.g., $10^6$).
+
+## Algorithm
+1.  Generate all primes up to $\sqrt{R}$ using the simple Sieve of Eratosthenes.
+2.  Create a boolean array `isPrime` of size $R - L + 1$, initialized to true.
+3.  For each prime $p$ up to $\sqrt{R}$:
+    -   Find the first multiple of $p$ in the range $[L, R]$. Let this be $start$.
+    -   Mark all multiples of $p$ in $[L, R]$ starting from $start$ as composite in `isPrime`.
+    -   Be careful to handle the case where $start = p$ (don't mark the prime itself).
+4.  The remaining true values in `isPrime` correspond to primes in $[L, R]$.
+
+## Time Complexity
+$O((R - L + 1) \log \log R + \sqrt{R} \log \log \sqrt{R})$
